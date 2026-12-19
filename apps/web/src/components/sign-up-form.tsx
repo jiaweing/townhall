@@ -35,7 +35,7 @@ export default function SignUpForm() {
           onError: (error) => {
             toast.error(error.error.message || error.error.statusText);
           },
-        },
+        }
       );
     },
     validators: {
@@ -52,33 +52,33 @@ export default function SignUpForm() {
   }
 
   return (
-    <div className="flex flex-col justify-center items-center min-h-[calc(100vh-200px)] w-full p-6">
+    <div className="flex min-h-[calc(100vh-200px)] w-full flex-col items-center justify-center p-6">
       <div className="w-full max-w-sm space-y-8">
-        <h1 className="text-center text-3xl font-bold">Create Account</h1>
+        <h1 className="text-center font-bold text-3xl">Create Account</h1>
 
         <form
+          className="space-y-6"
           onSubmit={(e) => {
             e.preventDefault();
             e.stopPropagation();
             form.handleSubmit();
           }}
-          className="space-y-6"
         >
           <div>
             <form.Field name="name">
               {(field) => (
                 <div className="space-y-2">
                   <Input
+                    className="h-12 text-lg"
                     id={field.name}
                     name={field.name}
-                    placeholder="Name"
-                    className="h-12 text-lg"
-                    value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
+                    placeholder="Name"
+                    value={field.state.value}
                   />
                   {field.state.meta.errors.map((error) => (
-                    <p key={error?.message} className="text-red-500 text-sm">
+                    <p className="text-red-500 text-sm" key={error?.message}>
                       {error?.message}
                     </p>
                   ))}
@@ -92,17 +92,17 @@ export default function SignUpForm() {
               {(field) => (
                 <div className="space-y-2">
                   <Input
+                    className="h-12 text-lg"
                     id={field.name}
                     name={field.name}
-                    type="email"
-                    placeholder="Email"
-                    className="h-12 text-lg"
-                    value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
+                    placeholder="Email"
+                    type="email"
+                    value={field.state.value}
                   />
                   {field.state.meta.errors.map((error) => (
-                    <p key={error?.message} className="text-red-500 text-sm">
+                    <p className="text-red-500 text-sm" key={error?.message}>
                       {error?.message}
                     </p>
                   ))}
@@ -116,17 +116,17 @@ export default function SignUpForm() {
               {(field) => (
                 <div className="space-y-2">
                   <Input
+                    className="h-12 text-lg"
                     id={field.name}
                     name={field.name}
-                    type="password"
-                    placeholder="Password"
-                    className="h-12 text-lg"
-                    value={field.state.value}
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
+                    placeholder="Password"
+                    type="password"
+                    value={field.state.value}
                   />
                   {field.state.meta.errors.map((error) => (
-                    <p key={error?.message} className="text-red-500 text-sm">
+                    <p className="text-red-500 text-sm" key={error?.message}>
                       {error?.message}
                     </p>
                   ))}
@@ -138,9 +138,9 @@ export default function SignUpForm() {
           <form.Subscribe>
             {(state) => (
               <Button
-                type="submit"
-                className="w-full h-12 text-lg"
+                className="h-12 w-full text-lg"
                 disabled={!state.canSubmit || state.isSubmitting}
+                type="submit"
               >
                 {state.isSubmitting ? "Submitting..." : "Sign Up"}
               </Button>
@@ -150,8 +150,8 @@ export default function SignUpForm() {
 
         <div className="text-center">
           <Link
+            className="text-muted-foreground transition-colors hover:text-primary"
             href="/login"
-            className="text-muted-foreground hover:text-primary transition-colors"
           >
             Already have an account? Sign In
           </Link>

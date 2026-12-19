@@ -1,72 +1,72 @@
-import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 export const BentoGrid = ({
-	className,
-	children,
+  className,
+  children,
 }: {
-	className?: string;
-	children: ReactNode;
+  className?: string;
+  children: ReactNode;
 }) => {
-	return (
-		<div
-			className={cn(
-				"grid md:auto-rows-[18rem] grid-cols-1 md:grid-cols-3 gap-4 max-w-7xl mx-auto ",
-				className,
-			)}
-		>
-			{children}
-		</div>
-	);
+  return (
+    <div
+      className={cn(
+        "mx-auto grid max-w-7xl grid-cols-1 gap-4 md:auto-rows-[18rem] md:grid-cols-3",
+        className
+      )}
+    >
+      {children}
+    </div>
+  );
 };
 
 export const BentoGridItem = ({
-	className,
-	title,
-	description,
-	header,
-	icon,
-	href,
-	cta,
+  className,
+  title,
+  description,
+  header,
+  icon,
+  href,
+  cta,
 }: {
-	className?: string;
-	title?: string | ReactNode;
-	description?: string | ReactNode;
-	header?: ReactNode;
-	icon?: ReactNode;
-	href?: string;
-	cta?: string;
+  className?: string;
+  title?: string | ReactNode;
+  description?: string | ReactNode;
+  header?: ReactNode;
+  icon?: ReactNode;
+  href?: string;
+  cta?: string;
 }) => {
-	const Content = (
-		<div
-			className={cn(
-				"row-span-1 rounded-xl group/bento hover:shadow-xl transition duration-200 shadow-input dark:shadow-none p-4 dark:bg-black dark:border-white/[0.2] bg-white border border-transparent justify-between flex flex-col space-y-4",
-				className,
-			)}
-		>
-			{header}
-			<div className="group-hover/bento:translate-x-2 transition duration-200">
-				{icon}
-				<div className="font-serif font-bold text-neutral-600 dark:text-neutral-200 mb-2 mt-2">
-					{title}
-				</div>
-				<div className="font-normal text-neutral-600 text-xs dark:text-neutral-300">
-					{description}
-				</div>
-				{cta && (
-					<div className="flex items-center mt-4 text-sm font-medium text-orange-500">
-						{cta} <ArrowRight className="ml-2 w-4 h-4" />
-					</div>
-				)}
-			</div>
-		</div>
-	);
+  const Content = (
+    <div
+      className={cn(
+        "group/bento row-span-1 flex flex-col justify-between space-y-4 rounded-xl border border-transparent bg-white p-4 shadow-input transition duration-200 hover:shadow-xl dark:border-white/[0.2] dark:bg-black dark:shadow-none",
+        className
+      )}
+    >
+      {header}
+      <div className="transition duration-200 group-hover/bento:translate-x-2">
+        {icon}
+        <div className="mt-2 mb-2 font-bold font-serif text-neutral-600 dark:text-neutral-200">
+          {title}
+        </div>
+        <div className="font-normal text-neutral-600 text-xs dark:text-neutral-300">
+          {description}
+        </div>
+        {cta && (
+          <div className="mt-4 flex items-center font-medium text-orange-500 text-sm">
+            {cta} <ArrowRight className="ml-2 h-4 w-4" />
+          </div>
+        )}
+      </div>
+    </div>
+  );
 
-	if (href) {
-		return <Link href={href}>{Content}</Link>;
-	}
+  if (href) {
+    return <Link href={href}>{Content}</Link>;
+  }
 
-	return Content;
+  return Content;
 };
